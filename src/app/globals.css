@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #11132f;
+  --color-ink: #26254f;
+  --color-dusk: #232456;
+  --color-twilight: #37346f;
+  --color-lavender: #b3a5d0;
+  --color-haze: #d5cbe6;
+  --color-cream: #f7eed9;
+  --color-paper: #f8efda;
+  --color-gold: #d3ab5e;
+  --color-candle: #f1d79b;
+  --color-rose: #8e3b52;
+  --font-serif: var(--font-fell), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-hand: var(--font-letter), "Segoe Script", "Bradley Hand", cursive;
+}
+
+@layer base {
+:root { color-scheme: dark; }
+html { background: var(--color-midnight); scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--color-cream); font-size: 17px; line-height: 1.6; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.08; text-wrap: balance; letter-spacing: -0.005em; }
+p { text-wrap: pretty; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--color-candle); outline-offset: 4px; border-radius: 4px; }
+::selection { background: var(--color-gold); color: var(--color-midnight); }
+
+}
+
+/* Layered so that utilities can still adjust these. */
+@layer components {
+/* ------------------------------------------------ the night */
+.sky { position: fixed; inset: 0; z-index: -10; overflow: hidden; background: linear-gradient(#0e1029, #191b46 38%, #3a3570 72%, #7d72a8); }
+.sky-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.twinkle { animation: twinkle 5.5s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .22; } }
+.shooting-star { position: absolute; top: 12%; left: 62%; width: 150px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff6dc, transparent); rotate: -24deg; opacity: 0; animation: shoot 17s 5s ease-in infinite; }
+@keyframes shoot { 0% { opacity: 0; transform: translateX(0); } 1% { opacity: .9; } 5% { opacity: 0; transform: translateX(-460px); } 100% { opacity: 0; transform: translateX(-460px); } }
+
+.well-bucket { transform-box: view-box; transform-origin: 320px 284px; animation: sway 6s ease-in-out infinite; }
+.well-lantern { transform-box: view-box; transform-origin: 122px 230px; animation: sway 4.6s ease-in-out -1s infinite; }
+.well-lamp { animation: glow 4s ease-in-out infinite; }
+.well-beam { animation: glow 6s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+@keyframes glow { 50% { opacity: .68; } }
+.well-button:hover ~ .well-art .well-bucket, .well-button:focus-visible ~ .well-art .well-bucket { animation-duration: 1.9s; }
+
+.drift { animation: drift 9s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-16px) rotate(5deg); } }
+
+/* ------------------------------------------------ paper */
+.paper {
+  position: relative; color: var(--color-ink); background-color: var(--color-paper); border-radius: 3px;
+  background-image:
+    linear-gradient(transparent calc(33.33% - 1px), rgb(150 120 80 / .17) 33.33%, rgb(255 255 255 / .5) calc(33.33% + 1.5px), transparent calc(33.33% + 9px), transparent calc(66.66% - 1px), rgb(150 120 80 / .17) 66.66%, rgb(255 255 255 / .5) calc(66.66% + 1.5px), transparent calc(66.66% + 9px)),
+    radial-gradient(120% 90% at 85% 0, rgb(255 253 244 / .9), transparent 60%),
+    radial-gradient(90% 80% at 0 100%, rgb(204 178 140 / .3), transparent 70%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 24px 50px -18px rgb(8 8 30 / .75), 0 3px 8px rgb(8 8 30 / .3);
+}
+.paper :focus-visible { outline-color: var(--color-ink); }
+.paper-back { background: linear-gradient(#eadcbc, #f2e6cb); }
+.letter { background-color: #e8dff0; background-image: radial-gradient(120% 100% at 90% 0, #f8f2f7, transparent 70%); }
+.hand { font-family: var(--font-hand); line-height: 1.62; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.field { width: 100%; background: transparent; border: 0; outline: none; resize: none; color: var(--color-ink); caret-color: var(--color-rose); }
+.field::placeholder { color: #6e6893; opacity: 1; }
+.ruled { background-image: repeating-linear-gradient(transparent 0 calc(1lh - 1px), rgb(112 98 160 / .28) calc(1lh - 1px) 1lh); background-attachment: local; }
+.field-wrap:focus-within { box-shadow: 0 0 0 2px rgb(38 37 79 / .45); border-radius: 3px; }
+
+/* ------------------------------------------------ buttons, cut like luggage labels */
+.tag { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 54px; padding: .65rem 1.8rem .6rem; font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.1; text-align: center; transition: transform .18s ease; }
+.tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tag, var(--color-gold)); transition: filter .2s;
+  mask: radial-gradient(circle 9px at 0 0, transparent 97%, #000) 0 0, radial-gradient(circle 9px at 100% 0, transparent 97%, #000) 100% 0, radial-gradient(circle 9px at 0 100%, transparent 97%, #000) 0 100%, radial-gradient(circle 9px at 100% 100%, transparent 97%, #000) 100% 100%;
+  mask-size: 51% 51%; mask-repeat: no-repeat; }
+.tag:hover:not(:disabled) { transform: translateY(-2px) rotate(-.6deg); }
+.tag:hover:not(:disabled)::before { filter: brightness(1.08); }
+.tag:active:not(:disabled) { transform: translateY(2px) scale(.985); }
+.tag:disabled { opacity: .6; }
+.tag-gold { --tag: linear-gradient(#ecca85, #cfa352); color: #1b1a40; }
+.tag-dusk { --tag: linear-gradient(#5b5292, #443f7e); color: var(--color-cream); }
+.tag-ink { --tag: linear-gradient(#35346c, #26254f); color: var(--color-cream); }
+
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); transition: text-decoration-color .2s; }
+.link:hover { text-decoration-color: currentColor; }
+.quiet { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; }
+
+}
+
+/* ------------------------------------------------ stillness: the system setting, or the switch in the footer */
+html[data-still] *, html[data-still] *::before, html[data-still] *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) { .tag { border: 1px solid ButtonText; } }
