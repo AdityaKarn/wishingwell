@@ -39,10 +39,10 @@ export default async function Home() {
     <>
       <section className="relative isolate overflow-hidden pb-14 lg:pb-16">
         <Doodle kind="hills" weight={2} className="absolute inset-x-0 bottom-0 -z-10 h-[34%] w-full lg:h-[38%]" />
-        <Doodle kind="swoop" className="absolute -left-10 top-0 -z-10 hidden w-72 lg:block" />
+        <Doodle kind="swoop" className="absolute -left-10 top-0 -z-10 hidden w-72 lg:[@media(min-height:860px)]:block" />
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] px-5 sm:px-8 lg:min-h-[max(620px,calc(100svh-68px))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:items-center lg:gap-16">
           <div className="relative z-10 pt-5 text-center sm:pt-9 lg:pb-10 lg:pt-0 lg:text-left">
-            <Star className="absolute -top-2 right-[8%] w-8 max-lg:hidden" />
+            <Star className="absolute bottom-[42%] right-[2%] w-8 max-lg:hidden" />
             <h1 className="text-[clamp(3.1rem,13vw,6.4rem)] leading-[.98] lg:text-[clamp(4.6rem,7.4vw,6.6rem)]">The Wishing Well</h1>
             <p className="mx-auto mt-4 max-w-[27rem] text-[1.08rem] sm:text-[1.2rem] lg:mx-0 lg:mt-6">
               Whisper a wish into the water. Find one a stranger left behind, and send a few kind words down after it.
