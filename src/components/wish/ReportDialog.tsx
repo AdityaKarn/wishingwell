@@ -20,7 +20,7 @@ export function ReportDialog({ target, className = "" }: { target: Target; class
       <button type="button" className={`quiet link ${className}`} onClick={() => { setSent(false); setReason(null); setDetails(""); setError(null); dialog.current?.showModal(); }}>
         Report this {target.type === "wish" ? "wish" : "note"}
       </button>
-      <dialog ref={dialog} aria-labelledby={`${id}-title`} className="paper m-auto max-h-[92svh] w-[min(92vw,30rem)] overflow-auto p-7 text-left backdrop:bg-deep/80"
+      <dialog ref={dialog} aria-labelledby={`${id}-title`} className="paper m-auto max-h-[92svh] w-[min(92vw,30rem)] overflow-auto p-7 text-left backdrop:bg-forest/75"
         onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         {sent ? (
           <div className="text-ink">

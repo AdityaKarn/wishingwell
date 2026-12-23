@@ -19,14 +19,14 @@ const STEPS = [
 /** A dab of paint with a pencil drawing over the top. */
 function StepArt({ kind }: { kind: (typeof STEPS)[number]["art"] }) {
   const [paint, line] = {
-    note: ["#8a3f73", "M42 24L98 18L106 96L50 102ZM43 38L99 32M55 54l36-4M57 66l36-4M58 79l22-2M22 40c-8 2-10 10-4 14M124 78c8 0 10-8 6-12"],
-    eye: ["#4c6d2a", "M24 62C46 34 98 32 122 60C98 88 48 90 24 62ZM73 44a17 17 0 1 0 .1 0M73 54a7 7 0 1 0 .1 0M38 40L30 28M58 32L54 18M84 31L86 17M106 38L114 26"],
-    key: ["#4d52b8", "M44 38a22 22 0 1 0 .1 0M44 50a9 9 0 1 0 .1 0M66 62L128 66M112 65L111 82M124 66L123 86M100 64l-1 12M92 28l4-8M110 34l8-6"],
+    note: ["#f0a9c9", "M42 24L98 18L106 96L50 102ZM43 38L99 32M55 54l36-4M57 66l36-4M58 79l22-2M22 40c-8 2-10 10-4 14M124 78c8 0 10-8 6-12"],
+    eye: ["#b9cf62", "M24 62C46 34 98 32 122 60C98 88 48 90 24 62ZM73 44a17 17 0 1 0 .1 0M73 54a7 7 0 1 0 .1 0M38 40L30 28M58 32L54 18M84 31L86 17M106 38L114 26"],
+    key: ["#a7aaf0", "M44 38a22 22 0 1 0 .1 0M44 50a9 9 0 1 0 .1 0M66 62L128 66M112 65L111 82M124 66L123 86M100 64l-1 12M92 28l4-8M110 34l8-6"],
   }[kind];
   return (
     <svg viewBox="0 0 148 120" className="h-28 w-36 shrink-0" aria-hidden="true">
       <path d="M36 22C62 4 108 8 126 36C142 64 122 104 84 108C46 112 14 92 14 62C14 44 22 32 36 22Z" fill={paint} />
-      <path d={line} fill="none" stroke="#fdf6e3" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={line} fill="none" stroke="#2b2d6b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

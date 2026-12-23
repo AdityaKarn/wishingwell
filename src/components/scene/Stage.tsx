@@ -14,10 +14,12 @@ export const Stage = forwardRef<WellHandle, { raised: boolean }>(function Stage(
     return () => { here = false; };
   }, []);
   return (
-    <div className={`stage pointer-events-none fixed inset-0 -z-[5] overflow-hidden ${ready ? "" : "opacity-0"}`} aria-hidden="true">
-      <Dusk />
-      <div className={`stage-well absolute inset-x-0 bottom-[-2svh] mx-auto w-[min(94vw,68svh)] ${raised ? "" : "translate-y-[72%]"}`}>
-        <Well ref={ref} className="relative w-full" />
+    <div className="stage pointer-events-none fixed inset-0 -z-[5] overflow-hidden" aria-hidden="true">
+      <div className={`stage-scene absolute inset-0 ${ready ? "" : "opacity-0"}`}>
+        <Dusk />
+        <div className={`stage-well absolute inset-x-0 bottom-[-2svh] mx-auto w-[min(94vw,68svh)] ${raised ? "" : "translate-y-[72%]"}`}>
+          <Well ref={ref} className="relative w-full" />
+        </div>
       </div>
     </div>
   );

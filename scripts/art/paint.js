@@ -166,11 +166,11 @@ function dusk(w, h, tall) {
   return canvas;
 }
 
-function nightpaper(size) {
+function kraft(size) {
   const canvas = begin(size, size, 1, 33);
-  ctx.fillStyle = "#1b1e45"; ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#ecd9b6"; ctx.fillRect(0, 0, size, size);
   // Fibres are drawn nine times so that the sheet tiles without a seam.
-  for (let i = 0; i < 1500; i++) { const [x, y, a, l, c, s] = [rnd() * size, rnd() * size, rnd() * TAU, between(2, 11), pick(["#2c3068", "#13153a", "#3b4083", "#23265a"]), seed]; for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) { seed = s; wisp(x + ox, y + oy, a, l, c, { width: 0.7, alpha: 0.34 }); } }
+  for (let i = 0; i < 1500; i++) { const [x, y, a, l, c, s] = [rnd() * size, rnd() * size, rnd() * TAU, between(2, 11), pick(["#c9ab7c", "#fbf0d8", "#b9966a", "#e2c898"]), seed]; for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) { seed = s; wisp(x + ox, y + oy, a, l, c, { width: 0.7, alpha: 0.34 }); } }
   grain(15);
   return canvas;
 }
@@ -281,5 +281,5 @@ function wellFront() {
 window.PAINTINGS = {
   "well-back": () => wellBack(), "well-front": () => wellFront(),
   "meadow": () => meadow(1800, 1200, { x: 900, y: 600, rx: 480, ry: 370 }), "meadow-tall": () => meadow(900, 1300, { x: 450, y: 760, rx: 330, ry: 380 }),
-  "window": () => window_(1100, 1240), "dusk": () => dusk(1900, 1200, false), "dusk-tall": () => dusk(860, 1500, true), "night-paper": () => nightpaper(420),
+  "window": () => window_(1100, 1240), "dusk": () => dusk(1900, 1200, false), "dusk-tall": () => dusk(860, 1500, true), "kraft": () => kraft(420),
 };
