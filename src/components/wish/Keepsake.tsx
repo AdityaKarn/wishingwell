@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Envelope } from "@/components/scene/Sky";
+import { Envelope } from "@/components/scene/Doodles";
 import { RequestError, send } from "@/lib/client";
 import { Paper } from "./Paper";
 import { ReportDialog } from "./ReportDialog";
@@ -70,7 +70,7 @@ export function Keepsake() {
         <div className="paper mt-7 px-6 py-7 text-left sm:px-9">
           <label htmlFor="link" className="font-serif text-[1.4rem]">Your private link</label>
           <input id="link" name="link" autoComplete="off" spellCheck={false} aria-describedby="link-error" aria-invalid={!!error} className="mt-2 w-full rounded-sm border border-ink/40 bg-white/45 px-3 py-2.5 text-[1rem]" />
-          <p id="link-error" role="alert" className="mt-2 font-medium text-rose empty:hidden">{error}</p>
+          <p id="link-error" role="alert" className="mt-2 font-medium text-berry empty:hidden">{error}</p>
           <button className="tag tag-ink mt-4">Open my wish</button>
         </div>
       </form>
@@ -80,7 +80,7 @@ export function Keepsake() {
   const { wish, responses } = kept;
   const written = new Date(wish.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
   const status = {
-    pending: "We're still reading it by lantern light. Once that's done, strangers can find it and write to you.",
+    pending: "We're still reading it. Once that's done, strangers can find it and write to you.",
     approved: responses.length ? null : "It's in the well now, waiting for someone to draw it up. Come back whenever you like.",
     rejected: "We read it with care, but we couldn't add this one to the well. It may have included personal details, or something that could hurt someone. Only you can see it here.",
     removed: "This wish has been taken out of the well. Only you can see it here.",
@@ -91,7 +91,7 @@ export function Keepsake() {
       <h1 className="text-[2.4rem] sm:text-[3rem]">{responses.length ? (responses.length === 1 ? "Someone wrote back" : `${["Two", "Three"][responses.length - 2] ?? responses.length} people wrote back`) : "Your wish is safe here"}</h1>
       <p className="mt-2">Written on {written}</p>
       <Paper body={wish.body} className="mt-6 -rotate-[.5deg] text-left" label="Your wish" />
-      {status && <p className="mx-auto mt-6 max-w-md" data-testid="wish-status">{status}</p>}
+      {status && <p className="hush mx-auto mt-6 w-fit max-w-md px-5 py-3" data-testid="wish-status">{status}</p>}
 
       {responses.length > 0 && (
         <section aria-label="Kind words for you" className="mt-10 space-y-7">
@@ -108,9 +108,9 @@ export function Keepsake() {
       )}
 
       {wish.status === "approved" && <ShareBar slug={wish.slug} className="mt-7" />}
-      <p className="mx-auto mt-8 max-w-md rounded-sm bg-midnight/60 px-5 py-4">
+      <p className="mx-auto mt-8 max-w-md hush px-5 py-4">
         Only this link opens this page. Bookmark it or keep a copy, and don&rsquo;t share it.<br />
-        <CopyButton text={() => window.location.href} label="Copy my private link" copied="Copied. Keep it safe" className="quiet link text-candle" />
+        <CopyButton text={() => window.location.href} label="Copy my private link" copied="Copied. Keep it safe" className="quiet link text-butter" />
       </p>
     </div>
   );

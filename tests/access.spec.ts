@@ -45,7 +45,7 @@ test("a wish can be made with the keyboard alone, without animation", async ({ p
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to the page" })).toBeFocused();
   await page.goto("/make");
-  const field = page.getByLabel("What do you wish for?");
+  const field = page.getByLabel("Make a wish or get something off your chest");
   for (let i = 0; i < 12 && !(await field.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press("Tab");
   await expect(field).toBeFocused();
   await page.keyboard.type("I wish for sure footing");

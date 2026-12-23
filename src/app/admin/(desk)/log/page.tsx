@@ -27,14 +27,14 @@ export default async function LogPage({ searchParams }: { searchParams: Promise<
   return (
     <>
       <h1 className="text-[2.2rem]">Log</h1>
-      <p className="mt-2 text-haze">Every decision made at this desk. It never includes what people wrote.</p>
+      <p className="mt-2 text-mist">Every decision made at this desk. It never includes what people wrote.</p>
       {entries.length === 0 && <Empty>No decisions yet.</Empty>}
       <ol className="mt-4">
         {entries.map((entry) => (
-          <li key={entry.id} className="grid gap-x-6 border-b border-lavender/20 py-3 sm:grid-cols-[13rem_minmax(0,1fr)_minmax(0,14rem)]">
-            <span className="text-haze">{when(entry.created_at)}</span>
-            <span><span className="font-semibold">{VERBS[entry.action] ?? entry.action}</span> <span className="text-haze">{note(entry)}</span>{entry.target_id && <span className="ml-2 text-[.88rem] text-lavender" title={entry.target_id}>{entry.target_id.slice(0, 8)}</span>}</span>
-            <span className="truncate text-haze">{entry.admin_email}</span>
+          <li key={entry.id} className="grid gap-x-6 border-b border-peri/20 py-3 sm:grid-cols-[13rem_minmax(0,1fr)_minmax(0,14rem)]">
+            <span className="text-mist">{when(entry.created_at)}</span>
+            <span><span className="font-semibold">{VERBS[entry.action] ?? entry.action}</span> <span className="text-mist">{note(entry)}</span>{entry.target_id && <span className="ml-2 text-[.88rem] text-peri" title={entry.target_id}>{entry.target_id.slice(0, 8)}</span>}</span>
+            <span className="truncate text-mist">{entry.admin_email}</span>
           </li>
         ))}
       </ol>

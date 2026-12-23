@@ -31,8 +31,8 @@ export function useAdminAction() {
 export type ActionButton = { label: string; action: AdminAction; tone?: "main" | "plain" | "danger"; confirm?: string };
 
 const TONES = {
-  main: "bg-gold text-midnight font-semibold hover:brightness-110",
-  plain: "border border-lavender/50 hover:bg-lavender/15",
+  main: "bg-marigold text-forest font-semibold hover:brightness-110",
+  plain: "border border-peri/50 hover:bg-peri/15",
   danger: "text-[#f3a9b5] underline underline-offset-4 decoration-[#f3a9b5]/50 hover:decoration-current",
 };
 

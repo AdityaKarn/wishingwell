@@ -21,9 +21,9 @@ export function WishCounter({ initial }: { initial: number | null }) {
   }, []);
   if (count === null) return null;
   return (
-    <p className="mt-5 text-haze lg:mt-7" data-testid="wish-counter">
+    <p className="mt-5 lg:mt-7" data-testid="wish-counter">
       {count === 0 ? "The well is waiting for its first wish." : (
-        <><span className="text-[1.3rem] font-semibold text-candle tabular-nums">{words.format(count)}</span> {count === 1 ? "wish" : "wishes"} in the well tonight</>
+        <><span className="text-[1.3rem] font-semibold text-poppy tabular-nums">{words.format(count)}</span> {count === 1 ? "wish" : "wishes"} in the well</>
       )}
     </p>
   );

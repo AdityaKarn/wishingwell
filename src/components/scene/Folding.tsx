@@ -53,7 +53,7 @@ export function Folding({ rect, way, mouth, onDone, children }: {
   );
   const back = (seal?: boolean) => (
     <div className="paper-back" style={{ position: "absolute", inset: 0, backfaceVisibility: "hidden", transform: "rotateX(180deg)", display: "grid", placeItems: "center", boxShadow: "0 0 0 1px rgb(120 95 60 / .16) inset" }}>
-      {seal && <svg viewBox="-20 -20 40 40" width={Math.min(76, third * 0.6)} style={{ transform: "rotateX(180deg)" }}><circle r="18" fill="#c9a35b" /><circle r="14" fill="none" stroke="#a88243" strokeWidth="1.5" /><path d="M0-10Q1.600-1.600 10 0Q1.600 1.600 0 10Q-1.600 1.600-10 0Q-1.600-1.600 0-10Z" fill="#f7e3ae" /></svg>}
+      {seal && <svg viewBox="-20 -20 40 40" width={Math.min(76, third * 0.6)} style={{ transform: "rotateX(180deg)" }}><circle r="18" fill="#c63f28" /><circle r="14" fill="none" stroke="#93291a" strokeWidth="1.5" /><path d="M0-10Q1.600-1.600 10 0Q1.600 1.600 0 10Q-1.600 1.600-10 0Q-1.600-1.600 0-10Z" fill="#fde2c8" /></svg>}
     </div>
   );
 

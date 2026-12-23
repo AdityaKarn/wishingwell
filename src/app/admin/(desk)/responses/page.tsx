@@ -36,8 +36,8 @@ export default async function ResponsesPage({ searchParams }: { searchParams: Pr
       <ul className="mt-3">
         {responses.map((response) => (
           <Item key={response.id}>
-            <div className="mb-2 flex flex-wrap items-center gap-4 text-[.93rem] text-haze">{response.needs_care && <CareFlag />}<span>{when(response.created_at)}</span></div>
-            <p className="mb-3 max-w-[72ch] whitespace-pre-wrap text-[.98rem] text-haze [overflow-wrap:anywhere]"><span className="font-semibold">In reply to{response.wishes.status !== "approved" ? ` (this wish is ${response.wishes.status})` : ""}:</span> {response.wishes.body}</p>
+            <div className="mb-2 flex flex-wrap items-center gap-4 text-[.93rem] text-mist">{response.needs_care && <CareFlag />}<span>{when(response.created_at)}</span></div>
+            <p className="mb-3 max-w-[72ch] whitespace-pre-wrap text-[.98rem] text-mist [overflow-wrap:anywhere]"><span className="font-semibold">In reply to{response.wishes.status !== "approved" ? ` (this wish is ${response.wishes.status})` : ""}:</span> {response.wishes.body}</p>
             <Words>{response.body}</Words>
             <div className="mt-4"><Actions buttons={buttonsFor(response)} /></div>
           </Item>

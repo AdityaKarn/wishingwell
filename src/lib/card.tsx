@@ -39,11 +39,11 @@ export async function wishImage(body: string, format: keyof typeof FORMATS, head
       <div style={{ display: "flex", width, height, position: "relative" }}>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img src={background} width={width} height={height} style={{ position: "absolute", left: 0, top: 0 }} />
-        <div style={{ display: "flex", position: "absolute", ...paper, transform: `rotate(${turn}deg)`, background: "linear-gradient(200deg, #fdf8ea, #f3e6c8)", borderRadius: 4, boxShadow: "0 26px 60px rgba(8,8,30,.6)", padding: pad, paddingBottom: pad + (foot ? 40 : 0), alignItems: "center" }}>
+        <div style={{ display: "flex", position: "absolute", ...paper, transform: `rotate(${turn}deg)`, background: "linear-gradient(200deg, #fffaf0, #f8ecd2)", borderRadius: 4, boxShadow: "0 26px 60px rgba(24,32,20,.5)", padding: pad, paddingBottom: pad + (foot ? 40 : 0), alignItems: "center" }}>
           <div style={{ ...crease, top: paper.height / 3 }} />
           <div style={{ ...crease, top: (paper.height * 2) / 3 }} />
-          <div style={{ display: "flex", width: inner.width, fontFamily: "Hand", fontSize: fit(body, inner.width, inner.height, largest), lineHeight: 1.55, color: "#26254f", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{body}</div>
-          {foot && <div style={{ display: "flex", position: "absolute", left: 0, bottom: 30, width: paper.width, justifyContent: "center", fontFamily: "Fell", fontSize: 32, color: "#6a6192" }}>The Wishing Department</div>}
+          <div style={{ display: "flex", width: inner.width, fontFamily: "Hand", fontSize: fit(body, inner.width, inner.height, largest), lineHeight: 1.55, color: "#2b2d6b", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{body}</div>
+          {foot && <div style={{ display: "flex", position: "absolute", left: 0, bottom: 30, width: paper.width, justifyContent: "center", fontFamily: "Fell", fontSize: 32, color: "#5c60b8" }}>The Wishing Well</div>}
         </div>
       </div>
     ),

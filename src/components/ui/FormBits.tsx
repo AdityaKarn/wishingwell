@@ -15,7 +15,7 @@ export function Counter({ id, text, max }: { id: string; text: string; max: numb
   const left = max - countChars(text);
   const near = left <= 50;
   return (
-    <p id={id} className={`text-[.95rem] tabular-nums ${left < 0 ? "font-semibold text-rose" : "text-ink/75"}`}>
+    <p id={id} className={`text-[.95rem] tabular-nums ${left < 0 ? "font-semibold text-berry" : "text-ink/75"}`}>
       {left < 0 ? `${-left} too many` : `${left} characters left`}
       {near && <span className="sr-only" aria-live="polite">{left < 0 ? `${-left} characters over the limit` : left % 10 === 0 ? `${left} characters left` : ""}</span>}
     </p>
@@ -23,5 +23,5 @@ export function Counter({ id, text, max }: { id: string; text: string; max: numb
 }
 
 export function FormError({ id, children }: { id?: string; children: React.ReactNode }) {
-  return <p id={id} role="alert" className="font-medium text-rose empty:hidden">{children}</p>;
+  return <p id={id} role="alert" className="font-medium text-berry empty:hidden">{children}</p>;
 }

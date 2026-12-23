@@ -22,7 +22,7 @@ export default function Rules() {
         <h2>Your private link</h2>
         <p>Your private link is the only key to your wish and its replies. We store a one-way fingerprint of it, never the link itself, so we can&rsquo;t recover it for you. Anyone who has it can open your page.</p>
         <h2>If something worries you</h2>
-        <p>Use the report link under any note and someone will look at it. The department isn&rsquo;t a crisis service. If you or someone else may be in danger, please contact your local emergency services, or <a className="link font-medium" href="https://findahelpline.com" rel="noreferrer" target="_blank">find a helpline</a>.</p>
+        <p>Use the report link under any note and someone will look at it. This isn&rsquo;t a crisis service. If you or someone else may be in danger, please contact your local emergency services, or <a className="link font-medium" href="https://findahelpline.com" rel="noreferrer" target="_blank">find a helpline</a>.</p>
       </div>
     </article>
   );

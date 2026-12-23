@@ -34,7 +34,7 @@ export default async function Overview() {
       <ul className="mt-5 grid gap-3 sm:grid-cols-3">
         {queue.map((q) => (
           <li key={q.href}>
-            <Link href={q.href} className={`block rounded-md px-5 py-4 transition hover:brightness-110 ${q.count ? "bg-gold text-midnight" : "bg-dusk text-haze"}`}>
+            <Link href={q.href} className={`block rounded-md px-5 py-4 transition hover:brightness-110 ${q.count ? "bg-marigold text-forest" : "bg-moss text-mist"}`}>
               <span className="block text-[2.4rem] font-semibold leading-tight">{n(q.count)}</span>{q.count === 1 ? q.one : q.many}
             </Link>
           </li>
@@ -45,7 +45,7 @@ export default async function Overview() {
         <h2 className="text-[1.5rem]">Since opening</h2>
         <dl className="mt-3 grid gap-x-12 sm:grid-cols-2">
           {facts.map(([name, value]) => (
-            <div key={name} className="flex items-baseline justify-between gap-4 border-b border-lavender/20 py-3"><dt className="text-haze">{name}</dt><dd className="text-[1.3rem] font-semibold tabular-nums">{value}</dd></div>
+            <div key={name} className="flex items-baseline justify-between gap-4 border-b border-peri/20 py-3"><dt className="text-mist">{name}</dt><dd className="text-[1.3rem] font-semibold tabular-nums">{value}</dd></div>
           ))}
         </dl>
       </section>

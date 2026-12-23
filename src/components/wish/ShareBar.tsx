@@ -21,19 +21,20 @@ export function CopyButton({ text, label, copied = "Copied", className = "quiet 
   );
 }
 
-export function ShareBar({ slug, className = "" }: { slug: string; className?: string }) {
+export function ShareBar({ slug, className = "", children }: { slug: string; className?: string; children?: React.ReactNode }) {
   const canShare = useCanShare();
   const address = () => `${window.location.origin}/wish/${slug}`;
   return (
-    <div className={`flex flex-wrap items-center justify-center gap-x-6 ${className}`}>
+    <div className={`hush mx-auto flex w-fit flex-wrap items-center justify-center gap-x-6 px-6 py-0.5 ${className}`}>
       {canShare && (
         <button type="button" className="quiet link" onClick={() => {
           // Closing the share sheet rejects the promise, which is not an error.
-          navigator.share({ title: "A wish from The Wishing Department", text: "I found this wish in the well.", url: address() }).catch(() => {});
+          navigator.share({ title: "A wish from The Wishing Well", text: "I found this wish in the well.", url: address() }).catch(() => {});
         }}>Share this wish</button>
       )}
       <CopyButton text={address} label="Copy link" copied="Link copied" />
       <a className="quiet link" href={`/wish/${slug}/card`} download={`wish-${slug}.png`}>Save as a card</a>
+      {children}
     </div>
   );
 }

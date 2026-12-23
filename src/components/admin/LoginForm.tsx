@@ -31,7 +31,7 @@ export function LoginForm() {
         <input id="email" name="email" type="email" required autoComplete="username" className={field} />
         <label htmlFor="password" className="mt-4 block font-medium">Password</label>
         <input id="password" name="password" type="password" required autoComplete="current-password" className={field} />
-        <p role="alert" className="mt-3 font-medium text-rose empty:hidden">{error}</p>
+        <p role="alert" className="mt-3 font-medium text-berry empty:hidden">{error}</p>
         <button className="tag tag-ink mt-5 w-full" disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
       </form>
     </main>

@@ -19,13 +19,13 @@ const description = "An anonymous wishing well. Leave a wish, find a stranger's,
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
-  title: { default: "The Wishing Department", template: "%s · The Wishing Department" },
+  title: { default: "The Wishing Well", template: "%s · The Wishing Well" },
   description,
-  openGraph: { siteName: "The Wishing Department", title: "The Wishing Department", description, type: "website" },
+  openGraph: { siteName: "The Wishing Well", title: "The Wishing Well", description, type: "website" },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#11132f", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#ecd9b6" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;

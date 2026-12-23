@@ -58,7 +58,7 @@ export function post<S extends z.ZodType>(
         }
       }
       if (options.limit && !(await withinLimit(request.headers, options.limit))) {
-        throw new ApiError(429, "slow_down", "The department needs a moment to catch up. Please come back a little later.");
+        throw new ApiError(429, "slow_down", "The well needs a moment to settle. Please come back a little later.");
       }
       return NextResponse.json(await handler(parsed.data, request));
     } catch (error) {

@@ -40,7 +40,7 @@ export default async function WishesPage({ searchParams }: { searchParams: Promi
           const approved = wish.responses.filter((r) => r.status === "approved").length;
           return (
             <Item key={wish.id}>
-              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[.93rem] text-haze">
+              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[.93rem] text-mist">
                 {wish.needs_care && <CareFlag />}
                 <span>{when(wish.created_at)}</span>
                 {wish.status === "approved" && <><span>Drawn {wish.draw_count} {wish.draw_count === 1 ? "time" : "times"}</span><span>{approved} approved {approved === 1 ? "response" : "responses"}</span><a className="link" href={`/wish/${wish.slug}`} target="_blank">Public page</a></>}

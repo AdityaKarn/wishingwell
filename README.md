@@ -1,4 +1,4 @@
-# The Wishing Department
+# The Wishing Well
 
 An anonymous wishing well. Visitors leave a wish, draw a stranger's, and send a few kind words back. Every wish and reply is read by a moderator before anyone else sees it.
 
@@ -51,7 +51,7 @@ npm run dev
 | `src/app/(site)` | Public pages |
 | `src/app/admin` | The moderators' desk |
 | `src/app/api` | Every write, and anything sensitive |
-| `src/components/scene` | The illustrated well, the sky and the folding paper |
+| `src/components/scene` | The painted well, the doodles, the evening meadow and the folding paper. The paintings in `public/art` are drawn by `scripts/art` |
 | `src/lib` | Validation, tokens, rate limits, database access |
 
 **Privacy choices worth knowing before you change anything**

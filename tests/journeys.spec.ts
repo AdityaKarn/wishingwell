@@ -15,7 +15,7 @@ test("a wish travels from its writer to a stranger and back", async ({ browser }
   // Written, folded and dropped, with the full animation playing
   await wisher.goto("/make");
   await expect(wisher.getByPlaceholder("I wish...")).toBeVisible();
-  await wisher.getByLabel("What do you wish for?").fill(WISH);
+  await wisher.getByLabel("Make a wish or get something off your chest").fill(WISH);
   await wisher.getByRole("button", { name: "Let it fall" }).click();
   await expect(wisher.getByRole("heading", { name: "The well has your wish" })).toBeFocused({ timeout: 15_000 });
   const publicUrl = await wisher.getByLabel("Your public link").inputValue();

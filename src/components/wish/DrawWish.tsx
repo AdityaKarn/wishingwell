@@ -90,8 +90,8 @@ export function DrawWish() {
         </h1>
         <p className="sr-only" role="status">{phase === "drawing" ? "Drawing a wish." : phase === "open" ? "A wish has arrived." : ""}</p>
 
-        {phase === "empty" && (<><p className="mx-auto mt-4 max-w-sm text-haze">There are no wishes to draw yet. Leave the first, and somebody will find it.</p><Link href="/make" className="tag tag-gold mt-7">Make a Wish</Link></>)}
-        {phase === "error" && (<><p role="alert" className="mx-auto mt-4 max-w-sm">{error}</p><button type="button" className="tag tag-gold mt-7" onClick={fetchWish}>Try again</button></>)}
+        {phase === "empty" && (<><p className="mx-auto mt-4 max-w-sm text-mist">There are no wishes to draw yet. Leave the first, and somebody will find it.</p><Link href="/make" className="tag tag-poppy mt-7">Make a Wish</Link></>)}
+        {phase === "error" && (<><p role="alert" className="mx-auto mt-4 max-w-sm">{error}</p><button type="button" className="tag tag-poppy mt-7" onClick={fetchWish}>Try again</button></>)}
 
         {wish && (phase === "rising" || phase === "open" || phase === "returning") && (
           <div className={phase === "open" ? "" : "absolute inset-x-5 top-3 mx-auto max-w-[33.5rem] sm:top-6"}>
@@ -100,16 +100,15 @@ export function DrawWish() {
               {replying ? (
                 <div className="mt-6"><ReplyForm slug={wish.slug} autoFocus /></div>
               ) : wish.full ? (
-                <p className="mt-6">This wish has received all the kindness it can hold.</p>
+                <p className="hush mx-auto mt-6 w-fit px-5 py-3">This wish has received all the kindness it can hold.</p>
               ) : draw?.responsesOpen === false ? (
-                <p className="mt-6">We aren&rsquo;t taking replies just now.</p>
+                <p className="hush mx-auto mt-6 w-fit px-5 py-3">We aren&rsquo;t taking replies just now.</p>
               ) : null}
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                {!replying && !wish.full && draw?.responsesOpen !== false && <button type="button" className="tag tag-gold" onClick={() => setReplying(true)}>Leave kindness</button>}
-                <button type="button" className="tag tag-dusk" onClick={again}>Draw another</button>
+                {!replying && !wish.full && draw?.responsesOpen !== false && <button type="button" className="tag tag-poppy" onClick={() => setReplying(true)}>Leave kindness</button>}
+                <button type="button" className="tag tag-plain" onClick={again}>Draw another</button>
               </div>
-              <ShareBar slug={wish.slug} className="mt-4" />
-              <ReportDialog key={wish.slug} target={{ type: "wish", slug: wish.slug }} className="text-[.95rem]" />
+              <ShareBar slug={wish.slug} className="mt-6"><ReportDialog key={wish.slug} target={{ type: "wish", slug: wish.slug }} /></ShareBar>
             </div>
           </div>
         )}

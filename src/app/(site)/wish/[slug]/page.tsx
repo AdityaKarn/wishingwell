@@ -26,8 +26,8 @@ export default async function WishPage({ params }: Props) {
         {wish.state === "pending" ? (
           <div className="pt-12">
             <h1 className="text-[2.6rem] sm:text-[3.2rem]">This wish is still sinking</h1>
-            <p className="mx-auto mt-4 max-w-sm">Someone at the department reads every wish before it can be shared. Please come back a little later.</p>
-            <Link href="/draw" className="tag tag-gold mt-7">Draw another wish</Link>
+            <p className="mx-auto mt-4 max-w-sm">We read every wish before it can be shared. Please come back a little later.</p>
+            <Link href="/draw" className="tag tag-poppy mt-7">Draw another wish</Link>
           </div>
         ) : (
           <PublicWish wish={wish} responsesOpen={settings.responses_open} />

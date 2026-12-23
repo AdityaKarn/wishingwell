@@ -12,7 +12,7 @@ export function Tabs({ base, current, options }: { base: string; current: string
     <nav aria-label="Filter" className="mt-4 flex flex-wrap gap-2">
       {options.map(([value, label]) => (
         <Link key={value} href={`${base}?status=${value}`} aria-current={current === value ? "true" : undefined}
-          className="flex min-h-11 items-center rounded-full border border-lavender/35 px-4 text-haze hover:text-cream aria-[current=true]:border-cream aria-[current=true]:bg-cream aria-[current=true]:text-midnight">{label}</Link>
+          className="flex min-h-11 items-center rounded-full border border-peri/35 px-4 text-mist hover:text-cream aria-[current=true]:border-cream aria-[current=true]:bg-cream aria-[current=true]:text-forest">{label}</Link>
       ))}
     </nav>
   );
@@ -25,14 +25,14 @@ export function Pager({ base, status, page, total }: { base: string; status?: st
   return (
     <nav aria-label="Pages" className="mt-8 flex items-center gap-6">
       {page > 1 && <Link className="quiet link" href={href(page - 1)}>Newer page</Link>}
-      <span className="text-haze">Page {page} of {pages}</span>
+      <span className="text-mist">Page {page} of {pages}</span>
       {page < pages && <Link className="quiet link" href={href(page + 1)}>Next page</Link>}
     </nav>
   );
 }
 
 export function Item({ children }: { children: React.ReactNode }) {
-  return <li className="border-b border-lavender/20 py-6">{children}</li>;
+  return <li className="border-b border-peri/20 py-6">{children}</li>;
 }
 
 /** Plain type rather than handwriting: moderators need to read quickly. */
@@ -41,9 +41,9 @@ export function Words({ children }: { children: string }) {
 }
 
 export function CareFlag() {
-  return <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3a9b5] px-2.5 text-[.88rem] font-semibold leading-6 text-midnight"><span aria-hidden="true">!</span>May need care</span>;
+  return <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3a9b5] px-2.5 text-[.88rem] font-semibold leading-6 text-forest"><span aria-hidden="true">!</span>May need care</span>;
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="py-14 font-serif text-[1.5rem] text-haze">{children}</p>;
+  return <p className="py-14 font-serif text-[1.5rem] text-mist">{children}</p>;
 }

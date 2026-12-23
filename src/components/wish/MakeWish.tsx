@@ -53,7 +53,7 @@ export function MakeWish() {
           setRect({ left: box.left, top: box.top, width: box.width, height: box.height });
           setPhase("falling");
         }}>
-        <h1 className="text-center text-[2.5rem] sm:text-[3.3rem]"><label htmlFor="wish">What do you wish for?</label></h1>
+        <h1 className="text-center text-[1.95rem] sm:text-[2.7rem]"><label htmlFor="wish">Make a wish or get something off your chest</label></h1>
         <div ref={paper} className="paper mt-6 -rotate-[.6deg] px-6 pb-5 pt-8 sm:px-10">
           <div className="field-wrap">
             <textarea ref={field} id="wish" rows={7} value={text} onChange={(e) => setText(e.target.value)} placeholder="I wish..." aria-describedby="wish-count wish-note wish-error" aria-invalid={over || !!error}
@@ -66,7 +66,7 @@ export function MakeWish() {
             <button className="tag tag-ink" disabled={busy || over || countChars(text.trim()) < TEXT_MIN}>{busy ? "Folding..." : "Let it fall"}</button>
           </div>
         </div>
-        <p id="wish-note" className="mx-auto mt-6 max-w-md text-center text-cream">Nobody will know it was you. Leave out names and contact details, and we&rsquo;ll read it before it joins the others.</p>
+        <p id="wish-note" className="hush mx-auto mt-7 max-w-md px-5 py-3 text-center">Nobody will know it was you. Leave out names and contact details, and we&rsquo;ll read it before it joins the others.</p>
       </motion.form>
       {rect && <Folding rect={rect} way="in" mouth={mouth} onDone={reachedMouth}><div className="paper h-full"><PaperText body={cleanText(text)} /></div></Folding>}
     </>
@@ -93,11 +93,11 @@ function Received({ receipt, onAgain }: { receipt: Receipt; onAgain: () => void 
     <motion.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="mx-auto w-full max-w-xl px-5 pb-32 pt-4 sm:pt-8">
       <h1 ref={title} tabIndex={-1} className="text-center text-[2.5rem] outline-none sm:text-[3.3rem]">The well has your wish</h1>
       {receipt.needsCare && (
-        <p className="mt-5 rounded-sm bg-midnight/70 p-5">It sounds as though things are very heavy right now. You deserve to talk to someone tonight, not only to a well. <a className="link font-semibold text-candle" href="https://findahelpline.com" target="_blank" rel="noreferrer">Find a free, confidential helpline near you</a>.</p>
+        <p className="mt-5 hush p-5">It sounds as though things are very heavy right now. You deserve to talk to someone tonight, not only to a well. <a className="link font-semibold text-butter" href="https://findahelpline.com" target="_blank" rel="noreferrer">Find a free, confidential helpline near you</a>.</p>
       )}
       <div className="paper mt-7 px-6 py-7 sm:px-9">
         <h2 className="flex items-center gap-3 text-[1.7rem]">
-          <svg viewBox="0 0 46 24" className="w-10 shrink-0" aria-hidden="true"><path d="M13 2A10 10 0 1 0 19 19A8 8 0 1 1 13 2Z" fill="#a97f35" /><path d="M20 10h25v4h-3v6h-4v-6h-3v4h-4v-4H20z" fill="#a97f35" /></svg>
+          <svg viewBox="0 0 46 24" className="w-10 shrink-0" aria-hidden="true"><path d="M13 2A10 10 0 1 0 19 19A8 8 0 1 1 13 2Z" fill="#c63f28" /><path d="M20 10h25v4h-3v6h-4v-6h-3v4h-4v-4H20z" fill="#c63f28" /></svg>
           Keep this link secret
         </h2>
         <p className="mt-2">It is the only way back to your wish, and the only place you can read what people write to you. We can&rsquo;t look it up or send it again, so save it now.</p>
@@ -113,12 +113,12 @@ function Received({ receipt, onAgain }: { receipt: Receipt; onAgain: () => void 
         <LinkSlip id="public-link" label="Your public link" url={publicUrl} />
         <div className="mt-3 flex flex-wrap items-center gap-x-6">
           <CopyButton text={() => publicUrl} label="Copy public link" copied="Link copied" />
-          {canShare && <button type="button" className="quiet link" onClick={() => navigator.share({ title: "A wish from The Wishing Department", url: publicUrl }).catch(() => {})}>Share</button>}
+          {canShare && <button type="button" className="quiet link" onClick={() => navigator.share({ title: "A wish from The Wishing Well", url: publicUrl }).catch(() => {})}>Share</button>}
         </div>
       </div>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-        <Link href="/draw" className="tag tag-gold" onClick={(e) => { if (!saved && !confirm("You haven't saved your private link yet. Leave without it?")) e.preventDefault(); }}>Answer someone else&rsquo;s wish</Link>
-        <button type="button" className="quiet link" onClick={() => { if (saved || confirm("You haven't saved your private link yet. Continue without it?")) onAgain(); }}>Make another wish</button>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-3">
+        <Link href="/draw" className="tag tag-poppy" onClick={(e) => { if (!saved && !confirm("You haven't saved your private link yet. Leave without it?")) e.preventDefault(); }}>Answer someone else&rsquo;s wish</Link>
+        <button type="button" className="tag tag-plain" onClick={() => { if (saved || confirm("You haven't saved your private link yet. Continue without it?")) onAgain(); }}>Make another wish</button>
       </div>
     </motion.section>
   );

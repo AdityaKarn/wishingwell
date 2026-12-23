@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Counter, FormError, Honeypot, honeypotValue } from "@/components/ui/FormBits";
 import { useForm } from "@/components/ui/useForm";
-import { Envelope } from "@/components/scene/Sky";
+import { Envelope } from "@/components/scene/Doodles";
 import { countChars, RESPONSE_MAX, TEXT_MIN } from "@/lib/text";
 
 export function ReplyForm({ slug, autoFocus, onSent }: { slug: string; autoFocus?: boolean; onSent?: () => void }) {
@@ -20,10 +20,10 @@ export function ReplyForm({ slug, autoFocus, onSent }: { slug: string; autoFocus
 
   if (sent) {
     return (
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="py-4 text-center">
+      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="hush px-5 pb-6 pt-8 text-center">
         <motion.div initial={{ y: 26, rotate: -9 }} animate={{ y: 0, rotate: -3 }} transition={{ type: "spring", stiffness: 90, damping: 9 }}><Envelope className="mx-auto w-28" /></motion.div>
         <h2 ref={thanks} tabIndex={-1} className="mt-5 text-[1.9rem] outline-none">Your kindness is on its way</h2>
-        <p className="mx-auto mt-2 max-w-sm text-haze">Someone at the department reads it first. Then it waits for the wisher, where only they can find it.</p>
+        <p className="mx-auto mt-2 max-w-sm text-mist">We read it first. Then it waits for the wisher, where only they can find it.</p>
       </motion.div>
     );
   }

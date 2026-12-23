@@ -33,10 +33,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           const content = report.wishes ?? report.responses;
           return (
             <Item key={report.id}>
-              <p className="mb-2 flex flex-wrap gap-x-4 text-[.93rem] text-haze"><span>Reported {kind}</span><span>{when(report.created_at)}</span>{content && content.status !== "approved" && <span>Already {content.status}</span>}</p>
-              <p className="font-semibold text-candle">{REPORT_REASONS[report.reason]}</p>
-              {report.details && <p className="max-w-[68ch] whitespace-pre-wrap text-haze [overflow-wrap:anywhere]">They added: {report.details}</p>}
-              <div className="mt-3 border-l-2 border-lavender/40 pl-4"><Words>{content?.body ?? ""}</Words></div>
+              <p className="mb-2 flex flex-wrap gap-x-4 text-[.93rem] text-mist"><span>Reported {kind}</span><span>{when(report.created_at)}</span>{content && content.status !== "approved" && <span>Already {content.status}</span>}</p>
+              <p className="font-semibold text-butter">{REPORT_REASONS[report.reason]}</p>
+              {report.details && <p className="max-w-[68ch] whitespace-pre-wrap text-mist [overflow-wrap:anywhere]">They added: {report.details}</p>}
+              <div className="mt-3 border-l-2 border-peri/40 pl-4"><Words>{content?.body ?? ""}</Words></div>
               {status === "open" && (
                 <div className="mt-4"><Actions buttons={[
                   { label: `Remove the ${kind}`, tone: "main", action: { action: "close_report", id: report.id, status: "resolved", remove: true } },
