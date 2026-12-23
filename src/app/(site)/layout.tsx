@@ -24,10 +24,16 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main" className="relative flex min-h-[calc(100svh-68px)] flex-1 flex-col">{children}</main>
       <footer className="relative z-10 bg-forest px-5 py-8 text-[.95rem] text-mist sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
-          <p className="max-w-md">
-            If your wish is a heavy one, you don&rsquo;t have to carry it alone.{" "}
-            <a className="link text-butter" href="https://findahelpline.com" rel="noreferrer" target="_blank">Find someone to talk to</a>, wherever you are.
-          </p>
+          <div className="max-w-md space-y-3">
+            <p>
+              If your wish is a heavy one, you don&rsquo;t have to carry it alone.{" "}
+              <a className="link text-butter" href="https://findahelpline.com" rel="noreferrer" target="_blank">Find someone to talk to</a>, wherever you are.
+            </p>
+            <p>
+              This website was created and is moderated by Aditi Garg. If you wish to see more of her work,{" "}
+              <a className="link text-butter" href="https://linktr.ee/aditigargdesign" rel="noreferrer" target="_blank">here&rsquo;s a link</a> :)
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-x-7">
             <Link className="quiet link" href="/rules">House rules and privacy</Link>
             {support && <a className="quiet link" href={support} rel="noreferrer" target="_blank">Buy me a coffee</a>}
