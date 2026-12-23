@@ -1,4 +1,5 @@
 import "server-only";
+import { createHmac } from "node:crypto";
 
 function required(name: string): string {
   const value = process.env[name];
@@ -10,10 +11,10 @@ export const env = {
   get supabaseUrl() { return required("SUPABASE_URL"); },
   get supabasePublishableKey() { return required("SUPABASE_PUBLISHABLE_KEY"); },
   get supabaseSecretKey() { return required("SUPABASE_SECRET_KEY"); },
+  /** Signs form tickets and hides addresses. Without one of its own, the site derives it from the Supabase secret key. */
   get appSecret() {
-    const secret = required("APP_SECRET");
-    if (secret.length < 32) throw new Error("APP_SECRET must be at least 32 characters.");
-    return secret;
+    const own = process.env.APP_SECRET?.trim() ?? "";
+    return own.length >= 32 ? own : createHmac("sha256", this.supabaseSecretKey).update(`the-wishing-well:${own}`).digest("base64url");
   },
   get siteUrl() {
     if (process.env.SITE_URL) return process.env.SITE_URL;

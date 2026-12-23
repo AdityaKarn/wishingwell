@@ -24,7 +24,10 @@ let ticket: Promise<{ value: string; at: number }> | null = null;
 /** Call when a form appears, so its ticket is old enough by the time it is sent. */
 export function prepareTicket(fresh = false) {
   if (!ticket || fresh) {
-    ticket = fetch("/api/ticket").then(async (r) => ({ value: (await r.json()).ticket as string, at: Date.now() }));
+    ticket = fetch("/api/ticket").then(async (r) => {
+      if (!r.ok) throw new RequestError("server", "Something went quiet at our end. Nothing was sent, so please try again.");
+      return { value: (await r.json()).ticket as string, at: Date.now() };
+    });
     ticket.catch(() => { ticket = null; });
   }
   return ticket;
@@ -35,7 +38,8 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** Sends a public form with its ticket, renewing the ticket quietly if it has gone stale. */
 export async function sendForm<T>(url: string, body: object): Promise<T> {
   const attempt = async (fresh: boolean) => {
-    const current = await prepareTicket(fresh).catch(() => {
+    const current = await prepareTicket(fresh).catch((error) => {
+      if (error instanceof RequestError) throw error;
       throw new RequestError("offline", "We couldn't reach the well. Check your connection and try again.");
     });
     const age = Date.now() - current.at;
