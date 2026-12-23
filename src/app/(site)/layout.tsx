@@ -22,7 +22,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </nav>
       </header>
       <main id="main" className="relative flex min-h-[calc(100svh-68px)] flex-1 flex-col">{children}</main>
-      <footer className="relative z-10 bg-forest px-5 py-8 text-[.95rem] text-mist sm:px-8">
+      <footer className="relative z-10 bg-deep px-5 py-8 text-[.95rem] text-mist sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
           <div className="max-w-md space-y-3">
             <p>

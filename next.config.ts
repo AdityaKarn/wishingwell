@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
         ],
       },
+      // The paintings rarely change. A changed one gets a new name.
+      { source: "/art/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" }] },
       ...["/keep", "/admin/:path*", "/api/:path*"].map((source) => ({
         source,
         headers: [

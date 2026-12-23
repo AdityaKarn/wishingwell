@@ -53,19 +53,22 @@ export const Well = forwardRef<WellHandle, { className?: string }>(function Well
   }));
 
   return (
-    <svg viewBox="0 0 640 760" className={className} aria-hidden="true" focusable="false" overflow="visible">
+    <div className={`well ${className ?? ""}`} aria-hidden="true">
+    {/* The paintings are layers of their own, so only the small moving parts between them are redrawn. */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/art/well-back.webp" alt="" />
+    <svg viewBox="0 0 640 760" focusable="false" overflow="visible">
       <defs>
         <radialGradient id="w-glow"><stop offset="0" stopColor="#a9efff" stopOpacity=".55" /><stop offset="1" stopColor="#6fc8f5" stopOpacity="0" /></radialGradient>
         <clipPath id="w-opening"><path d={`M${cx - innerRx} -200V${rimY}A${innerRx} ${innerRy} 0 0 0 ${cx + innerRx} ${rimY}V-200Z`} /></clipPath>
         <clipPath id="w-mouth"><ellipse cx={cx} cy={rimY} rx={innerRx} ry={innerRy} /></clipPath>
       </defs>
 
-      <image href="/art/well-back.webp" width="640" height="760" />
       <ellipse ref={mouthRef} cx={cx} cy={rimY} rx={innerRx} ry={innerRy} fill="none" />
 
       <g clipPath="url(#w-mouth)" fill="none" stroke="#f1feff" strokeWidth="3">
         {stirs.flatMap((key) => [0, 1, 2].map((i) => (
-          <motion.ellipse key={`${key}-${i}`} cx={cx} cy={waterY} initial={{ rx: 8, ry: 2, opacity: 1 }} animate={{ rx: 160, ry: 40, opacity: 0 }} transition={{ duration: 1.8, delay: i * 0.3, ease: "easeOut" }} />
+          <ellipse key={`${key}-${i}`} className="stir-ring" style={{ animationDelay: `${i * 0.3}s` }} cx={cx} cy={waterY} rx="160" ry="40" vectorEffect="non-scaling-stroke" />
         )))}
       </g>
       <g fill="#fff">
@@ -104,26 +107,24 @@ export const Well = forwardRef<WellHandle, { className?: string }>(function Well
         {stirs.map((key) => (
           <g key={key} fill="none" strokeLinecap="round">
             {JETS.map((d, i) => [["#7ff0c8", 13, 0.35], ["#a9efff", 7, 0.6], ["#ffffff", 3, 1]].map(([colour, width, opacity]) => (
-              <motion.path key={`${i}-${width}`} d={d} stroke={colour as string} strokeWidth={width as number}
-                initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }} animate={{ pathLength: [0, 0.75, 0], pathOffset: [0, 0.2, 1], opacity: [opacity as number, opacity as number, 0] }}
-                transition={{ duration: 1.35, delay: 0.05 + (i % 2) * 0.1, ease: "easeInOut" }} />
+              <path key={`${i}-${width}`} className="stir-jet" d={d} pathLength="1" stroke={colour as string} strokeWidth={width as number} strokeOpacity={opacity as number} style={{ animationDelay: `${0.05 + (i % 2) * 0.1}s` }} />
             )))}
           </g>
         ))}
       </g>
 
-      <image href="/art/well-front.webp" width="640" height="760" />
-
+    </svg>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/art/well-front.webp" alt="" />
+    <svg viewBox="0 0 640 760" focusable="false" overflow="visible">
       {stirs.map((key) => (
         <g key={key} fill="#ffffff">
           {DUST.map((p, i) => (
-            <motion.path key={i} d={starPath(p.size)}
-              initial={{ x: cx + p.x * 0.5, y: rimY, opacity: 0, scale: 0.4 }}
-              animate={{ x: cx + p.x * 1.3, y: rimY - p.rise, opacity: [0, 1, 0], scale: 1 }}
-              transition={{ duration: 1.8, delay: p.delay, ease: "easeOut" }} />
+            <path key={i} className="stir-dust" d={starPath(p.size)} style={{ animationDelay: `${p.delay}s`, "--from": `${cx + p.x * 0.5}px, ${rimY}px`, "--to": `${cx + p.x * 1.3}px, ${rimY - p.rise}px` } as React.CSSProperties} />
           ))}
         </g>
       ))}
     </svg>
+    </div>
   );
 });

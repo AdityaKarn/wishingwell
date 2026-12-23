@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStill } from "@/components/ui/MotionPreference";
 import { Doodle, Envelope, Star } from "./Doodles";
 import { scallops } from "./geometry";
+import { sceneReady } from "./ready";
 import { Well, type WellHandle } from "./Well";
 
 const FRAME = scallops(1100, 1240, 5, 6, 46);
@@ -15,6 +16,12 @@ export function WellInvitation({ className }: { className?: string }) {
   const well = useRef<WellHandle>(null);
   const [tossing, setTossing] = useState(false);
   const { still } = useStill();
+
+  // Fetch the next scene while this one is being looked at.
+  useEffect(() => {
+    const later = setTimeout(() => void sceneReady(), 1200);
+    return () => clearTimeout(later);
+  }, []);
 
   const toss = async () => {
     if (tossing) return;

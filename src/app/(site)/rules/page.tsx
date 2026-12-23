@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "House rules and privacy" };
 export default function Rules() {
   return (
     <article className="mx-auto w-full max-w-2xl px-5 pb-28 pt-8">
-      <div className="paper px-7 py-10 sm:px-12 [&_h2]:mt-9 [&_h2]:text-[1.7rem] [&_li]:mt-2 [&_p]:mt-3 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
+      <div className="[&_h2]:mt-9 [&_h2]:text-[1.7rem] [&_li]:mt-2 [&_p]:mt-3 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
         <h1 className="text-[2.6rem] sm:text-[3.1rem]">House rules and privacy</h1>
         <h2>Be gentle</h2>
         <p>Someone real is on the other end of every note. We read each wish and each reply before it appears, and we leave out anything that:</p>

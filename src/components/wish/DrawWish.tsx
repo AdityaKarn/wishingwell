@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Folding } from "@/components/scene/Folding";
+import { isSceneReady, sceneReady } from "@/components/scene/ready";
 import { Stage } from "@/components/scene/Stage";
 import type { WellHandle } from "@/components/scene/Well";
 import { useStill } from "@/components/ui/MotionPreference";
@@ -23,6 +24,8 @@ const rememberSeen = (slug: string) => {
   try { sessionStorage.setItem(SEEN, JSON.stringify([...readSeen().filter((s) => s !== slug), slug].slice(-200))); } catch {}
 };
 
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export function DrawWish() {
   const [phase, setPhase] = useState<Phase>("drawing");
   const [draw, setDraw] = useState<Draw | null>(null);
@@ -42,11 +45,17 @@ export function DrawWish() {
     setReplying(false);
     window.scrollTo({ top: 0, behavior: "instant" });
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || "still" in document.documentElement.dataset;
-    if (!calm) well.current?.stir();
+    // The show starts only when all of it is on stage: the well, the meadow and the handwriting.
+    const show = async () => {
+      if (calm) return;
+      if (!isSceneReady()) { await sceneReady(); await pause(650); }
+      well.current?.stir();
+      await pause(1000);
+    };
     try {
       const [result] = await Promise.all([
         send<Draw>("/api/wishes/draw", { seen: readSeen() }),
-        new Promise((resolve) => setTimeout(resolve, calm ? 0 : 1000)),
+        show(),
       ]);
       setDraw(result);
       if (!result.wish) return setPhase("empty");
@@ -115,7 +124,7 @@ export function DrawWish() {
       </div>
       {rect && wish && (
         <Folding key={`${wish.slug}-${phase}`} rect={rect} way={phase === "returning" ? "in" : "out"} mouth={mouth} onDone={phase === "returning" ? refolded : unfolded}>
-          <div className="paper h-full text-left"><PaperText body={wish.body} /></div>
+          <div className="paper text-left" style={{ minHeight: rect.height }}><PaperText body={wish.body} /></div>
         </Folding>
       )}
     </>
